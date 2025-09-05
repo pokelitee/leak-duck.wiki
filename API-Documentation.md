@@ -68,30 +68,41 @@ Provides a list of all current and upcoming in-game events, grouped by their cat
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/events.json`
 
 ### Data Structure
-
 The top-level object is a dictionary where each key is the event category (e.g., `"Raid Hour"`, `"Community Day"`). The value for each key is a list of event objects.
 
-| Field             | Type    | Description                                             |
-| ----------------- | ------- | ------------------------------------------------------- |
-| `title`           | String  | The name of the event.                                  |
-| `time_string`     | String  | The human-readable start/end time.                      |
-| `start_timestamp` | Integer | The event's start time as a UNIX timestamp (UTC).       |
-| `end_timestamp`   | Integer | The event's end time as a UNIX timestamp (UTC).         |
-| `article_url`     | String  | A direct link to the Leek Duck article for the event.   |
-| `banner_url`      | String  | A direct URL to the event's banner image.               |
+| Field           | Type              | Description                                                                     |
+| --------------- | ----------------- | ------------------------------------------------------------------------------- |
+| `title`         | String            | The name of the event.                                                          |
+| `category`      | String            | The type of event (e.g., "Raid Hour", "Season").                                |
+| `is_local_time` | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time. |
+| `start_time`    | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string (e.g., `YYYY-MM-DDTHH:MM:SS`). |
+| `end_time`      | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.             |
+| `article_url`   | String            | A direct link to the Leek Duck article for the event.                           |
+| `banner_url`    | String            | A direct URL to the event's banner image.                                       |
 
 ### Example
-
 ```json
 {
-    "Raid Hour": [
+    "Raid Weekend": [
         {
-            "title": "Palkia (Origin Forme) Raid Hour",
-            "time_string": "Wed, Sep 3, at 7:00 PM Local Time",
-            "start_timestamp": 1756938000,
-            "end_timestamp": 1756941600,
-            "article_url": "https://leekduck.com/events/raidhour20250903/",
-            "banner_url": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg"
+            "title": "Shadow Groudon Raid Weekend",
+            "category": "Raid Weekend",
+            "is_local_time": true,
+            "start_time": "2025-09-20T06:00:00",
+            "end_time": "2025-09-21T22:00:00",
+            "article_url": "[https://leekduck.com/events/shadow-groudon-raid-weekend-2025/](https://leekduck.com/events/shadow-groudon-raid-weekend-2025/)",
+            "banner_url": "[https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-09-20-shadow-groudon-raid-weekend-2025/groudon-shadow-raid-weekend-2025.jpg?v2](https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-09-20-shadow-groudon-raid-weekend-2025/groudon-shadow-raid-weekend-2025.jpg?v2)"
+        }
+    ],
+    "GO Battle League": [
+        {
+            "title": "Great League and Retro Cup...",
+            "category": "GO Battle League",
+            "is_local_time": false,
+            "start_time": 1757448000,
+            "end_time": 1757448000,
+            "article_url": "[https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/](https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/)",
+            "banner_url": "[https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg](https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg)"
         }
     ]
 }
