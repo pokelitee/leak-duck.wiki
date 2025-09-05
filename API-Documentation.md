@@ -254,15 +254,16 @@ The top-level object is a dictionary where each key is the egg group name (e.g.,
 
 -----
 
-## 6\. Event Archive
+## 6\. Event Archives
 
-Provides a historical record of all past non-local time events. Events are moved here from `events.json` after their `end_time` has passed.
+Provides a historical record of all past events, organized into yearly files.
 
-**Endpoint:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archive.json`
+**Endpoint Pattern:**
+`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
+*(Replace YYYY with the desired year, e.g., `archive_2025.json`)*
 
 ### Data Structure
-The structure is identical to the `events.json` file, containing a dictionary of event categories, which in turn contain a list of event objects.
+The structure is identical to the main `events.json` file, containing a dictionary of event categories which in turn contain a list of event objects.
 
 | Field           | Type              | Description                                                                     |
 | --------------- | ----------------- | ------------------------------------------------------------------------------- |
