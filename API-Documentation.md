@@ -262,6 +262,8 @@ Provides a historical record of all past events, organized into yearly files.
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
 *(Replace YYYY with the desired year, e.g., `archive_2025.json`)*
 
+> **Please note:** The automated archiving of events began on September 5, 2025. Events that ended before this date will not be included in these files.
+
 ### Data Structure
 The structure is identical to the main `events.json` file, containing a dictionary of event categories which in turn contain a list of event objects.
 
