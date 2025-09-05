@@ -251,3 +251,41 @@ The top-level object is a dictionary where each key is the egg group name (e.g.,
     ]
 }
 ```
+
+-----
+
+## 6\. Event Archive
+
+Provides a historical record of all past non-local time events. Events are moved here from `events.json` after their `end_time` has passed.
+
+**Endpoint:**
+`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archive.json`
+
+### Data Structure
+The structure is identical to the `events.json` file, containing a dictionary of event categories, which in turn contain a list of event objects.
+
+| Field           | Type              | Description                                                                     |
+| --------------- | ----------------- | ------------------------------------------------------------------------------- |
+| `title`         | String            | The name of the event.                                                          |
+| `category`      | String            | The type of event (e.g., "Raid Hour", "Season").                                |
+| `is_local_time` | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time. |
+| `start_time`    | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.             |
+| `end_time`      | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.             |
+| `article_url`   | String            | A direct link to the Leek Duck article for the event.                           |
+| `banner_url`    | String            | A direct URL to the event's banner image.                                       |
+
+### Example
+```json
+{
+    "GO Battle League": [
+        {
+            "title": "Great League and Retro Cup...",
+            "is_local_time": false,
+            "start_time": 1757448000,
+            "end_time": 1757448000,
+            "article_url": "[https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/](https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/)",
+            "banner_url": "[https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg](https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg)"
+        }
+    ]
+}
+```
