@@ -17,19 +17,19 @@ Provides a list of all current raid bosses, grouped by their tier.
 
 The top-level object is a dictionary where each key is the name of a raid tier (e.g., `"Tier 5"`, `"Mega"`). The value for each key is a list of raid boss objects.
 
-| Field              | Type    | Description                                                 |
-| ------------------ | ------- | ----------------------------------------------------------- |
-| `name`             | String  | The name of the Pokémon.                                    |
-| `tier`             | Integer/String | The raid tier number (e.g., `5`) or name (e.g., `"Mega"`).  |
-| `shiny_available`  | Boolean | `true` if the Pokémon can be shiny from this encounter.     |
-| `cp_range`         | Object  | The normal CP range for a catch encounter.                  |
-| `› min`            | Integer | The minimum possible CP.                                    |
-| `› max`            | Integer | The maximum possible CP.                                    |
-| `boosted_cp_range` | Object  | The weather-boosted CP range for a catch encounter.         |
-| `› min`            | Integer | The minimum possible weather-boosted CP.                    |
-| `› max`            | Integer | The maximum possible weather-boosted CP.                    |
-| `types`            | Array   | A list of the Pokémon's types (e.g., `["Water", "Dragon"]`). |
-| `asset_url`        | String  | A direct URL to the Pokémon's image asset.                  |
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | String | The name of the Pokémon. |
+| `tier` | Integer/String | The raid tier number (e.g., `5`) or name (e.g., `"Mega"`). |
+| `shiny_available` | Boolean | `true` if the Pokémon can be shiny from this encounter. |
+| `cp_range` | Object | The normal CP range for a catch encounter. |
+| `› min` | Integer | The minimum possible CP. |
+| `› max` | Integer | The maximum possible CP. |
+| `boosted_cp_range` | Object | The weather-boosted CP range for a catch encounter. |
+| `› min` | Integer | The minimum possible weather-boosted CP. |
+| `› max` | Integer | The maximum possible weather-boosted CP. |
+| `types` | Array | A list of the Pokémon's types (e.g., `["Water", "Dragon"]`). |
+| `asset_url` | String | A direct URL to the Pokémon's image asset. |
 
 ### Example
 
@@ -68,19 +68,24 @@ Provides a list of all current and upcoming in-game events, grouped by their cat
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/events.json`
 
 ### Data Structure
+
 The top-level object is a dictionary where each key is the event category (e.g., `"Raid Hour"`, `"Community Day"`). The value for each key is a list of event objects.
 
-| Field           | Type              | Description                                                                     |
-| --------------- | ----------------- | ------------------------------------------------------------------------------- |
-| `title`         | String            | The name of the event.                                                          |
-| `category`      | String            | The type of event (e.g., "Raid Hour", "Season").                                |
-| `is_local_time` | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time. |
-| `start_time`    | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string (e.g., `YYYY-MM-DDTHH:MM:SS`). |
-| `end_time`      | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.             |
-| `article_url`   | String            | A direct link to the Leek Duck article for the event.                           |
-| `banner_url`    | String            | A direct URL to the event's banner image.                                       |
+| Field | Type | Description |
+| --- | --- | --- |
+| `title` | String | The name of the event. |
+| `category` | String | The type of event (e.g., "Raid Hour", "Season"). |
+| `is_local_time` | Boolean | `true` if the event rolls out based on local time, `false` if it's a global time. |
+| `start_time` | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string (e.g., `YYYY-MM-DDTHH:MM:SS`). |
+| `end_time` | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string. |
+| `article_url` | String | A direct link to the Leek Duck article for the event. |
+| `banner_url` | String | A direct URL to the event's banner image. |
+| `description` | String | A multi-line string containing the event description. |
+| `bonuses` | Array | A list of strings describing the event bonuses. |
+| `wild-spawns`, `raids`, etc. | Array | Additional fields may be present depending on the event, containing lists of Pokémon names. |
 
 ### Example
+
 ```json
 {
     "Raid Weekend": [
@@ -90,19 +95,16 @@ The top-level object is a dictionary where each key is the event category (e.g.,
             "is_local_time": true,
             "start_time": "2025-09-20T06:00:00",
             "end_time": "2025-09-21T22:00:00",
-            "article_url": "[https://leekduck.com/events/shadow-groudon-raid-weekend-2025/](https://leekduck.com/events/shadow-groudon-raid-weekend-2025/)",
-            "banner_url": "[https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-09-20-shadow-groudon-raid-weekend-2025/groudon-shadow-raid-weekend-2025.jpg?v2](https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-09-20-shadow-groudon-raid-weekend-2025/groudon-shadow-raid-weekend-2025.jpg?v2)"
-        }
-    ],
-    "GO Battle League": [
-        {
-            "title": "Great League and Retro Cup...",
-            "category": "GO Battle League",
-            "is_local_time": false,
-            "start_time": 1757448000,
-            "end_time": 1757448000,
-            "article_url": "[https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/](https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/)",
-            "banner_url": "[https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg](https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg)"
+            "article_url": "https://leekduck.com/events/shadow-groudon-raid-weekend-2025/",
+            "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-09-20-shadow-groudon-raid-weekend-2025/groudon-shadow-raid-weekend-2025.jpg?v2",
+            "description": "Shadow Groudon will appear in five-star Shadow Raids from Saturday, September 20, 2025, at 6:00 a.m. to Sunday, September 21, 2025, at 10:00 p.m. local time.",
+            "bonuses": [
+                "Receive up to five additional free Raid Passes from spinning Photo Discs at Gyms.",
+                "The Remote Raid Pass limit will be increased to 20 from Friday, September 19, 2025, at 5:00 p.m. to Monday, September 22, 2025, at 8:00 p.m. PDT."
+            ],
+            "raids": [
+                "Shadow Groudon"
+            ]
         }
     ]
 }
@@ -121,16 +123,16 @@ Provides a list of all current Field Research tasks and their possible rewards, 
 
 The top-level object is a dictionary where each key is a task category (e.g., `"Catching Tasks"`). The value is a list of task objects. Each task object contains a `rewards` array listing all possible rewards.
 
-| Field             | Type    | Description                                                    |
-| ----------------- | ------- | -------------------------------------------------------------- |
-| `task`            | String  | The description of the research task.                          |
-| `rewards`         | Array   | A list of possible reward objects.                             |
-| `› type`          | String  | Type of reward (`"encounter"`, `"item"`, `"resource"`).        |
-| `› name`          | String  | Name of the Pokémon or item.                                   |
-| `› shiny_available` | Boolean | (Encounter only) `true` if the Pokémon can be shiny.           |
-| `› cp_range`      | Object  | (Encounter only) The min/max CP range.                         |
-| `› quantity`      | Integer | (Item/Resource only) The quantity of the item rewarded.        |
-| `› asset_url`     | String  | A direct URL to the reward's image asset.                      |
+| Field | Type | Description |
+| --- | --- | --- |
+| `task` | String | The description of the research task. |
+| `rewards` | Array | A list of possible reward objects. |
+| `› type` | String | Type of reward (`"encounter"`, `"item"`, `"resource"`). |
+| `› name` | String | Name of the Pokémon or item. |
+| `› shiny_available` | Boolean | (Encounter only) `true` if the Pokémon can be shiny. |
+| `› cp_range` | Object | (Encounter only) The min/max CP range. |
+| `› quantity` | Integer | (Item/Resource only) The quantity of the item rewarded. |
+| `› asset_url` | String | A direct URL to the reward's image asset. |
 
 ### Example
 
@@ -175,14 +177,14 @@ Provides the current Pokémon lineups for all Team GO Rocket members.
 
 The top-level object is a dictionary where each key is the name of the Rocket member (e.g., `"Giovanni"`, `"Cliff"`). The value is a list of slot objects representing their lineup.
 
-| Field           | Type    | Description                                                 |
-| --------------- | ------- | ----------------------------------------------------------- |
-| `slot`          | Integer | The position in the lineup (1, 2, or 3).                    |
-| `is_encounter`  | Boolean | `true` if the Pokémon in this slot is the reward encounter. |
-| `pokemons`      | Array   | A list of possible Pokémon for that slot.                   |
-| `› name`        | String  | The name of the Pokémon.                                    |
-| `› shiny_available` | Boolean | `true` if the Pokémon can be shiny.                       |
-| `› asset_url`   | String  | A direct URL to the Pokémon's image asset.                  |
+| Field | Type | Description |
+| --- | --- | --- |
+| `slot` | Integer | The position in the lineup (1, 2, or 3). |
+| `is_encounter` | Boolean | `true` if the Pokémon in this slot is the reward encounter. |
+| `pokemons` | Array | A list of possible Pokémon for that slot. |
+| `› name` | String | The name of the Pokémon. |
+| `› shiny_available` | Boolean | `true` if the Pokémon can be shiny. |
+| `› asset_url` | String | A direct URL to the Pokémon's image asset. |
 
 ### Example
 
@@ -228,13 +230,13 @@ Provides the current list of Pokémon hatching from eggs, grouped by distance.
 
 The top-level object is a dictionary where each key is the egg group name (e.g., `"2 km Eggs"`). The value is a list of Pokémon objects.
 
-| Field             | Type    | Description                                             |
-| ----------------- | ------- | ------------------------------------------------------- |
-| `name`            | String  | The name of the Pokémon.                                |
-| `hatch_distance`  | Integer | The distance in kilometers required to hatch the egg.   |
-| `shiny_available` | Boolean | `true` if the Pokémon can be shiny.                     |
-| `rarity_tier`     | Integer | The rarity of hatching, represented by a number (1-5).  |
-| `asset_url`       | String  | A direct URL to the Pokémon's image asset.              |
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | String | The name of the Pokémon. |
+| `hatch_distance` | Integer | The distance in kilometers required to hatch the egg. |
+| `shiny_available` | Boolean | `true` if the Pokémon can be shiny. |
+| `rarity_tier` | Integer | The rarity of hatching, represented by a number (1-5). |
+| `asset_url` | String | A direct URL to the Pokémon's image asset. |
 
 ### Example
 
@@ -262,33 +264,21 @@ Provides a historical record of all past events, organized into yearly files.
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
 *(Replace YYYY with the desired year, e.g., `archive_2025.json`)*
 
-> **Please note:** The automated archiving of events began on September 5, 2025. Events that ended before this date will not be included in these files.
+> **Please note:** The automated archiving of events began on September 19, 2025. Events that ended before this date will not be included in these files.
 
 ### Data Structure
+
 The structure is identical to the main `events.json` file, containing a dictionary of event categories which in turn contain a list of event objects.
 
-| Field           | Type              | Description                                                                     |
-| --------------- | ----------------- | ------------------------------------------------------------------------------- |
-| `title`         | String            | The name of the event.                                                          |
-| `category`      | String            | The type of event (e.g., "Raid Hour", "Season").                                |
-| `is_local_time` | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time. |
-| `start_time`    | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.             |
-| `end_time`      | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.             |
-| `article_url`   | String            | A direct link to the Leek Duck article for the event.                           |
-| `banner_url`    | String            | A direct URL to the event's banner image.                                       |
-
-### Example
-```json
-{
-    "GO Battle League": [
-        {
-            "title": "Great League and Retro Cup...",
-            "is_local_time": false,
-            "start_time": 1757448000,
-            "end_time": 1757448000,
-            "article_url": "[https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/](https://leekduck.com/events/gbl-tales-of-transformation_great-league_retro-cup-great-league-edition/)",
-            "banner_url": "[https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg](https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg)"
-        }
-    ]
-}
-```
+| Field | Type | Description |
+| --- | --- | --- |
+| `title` | String | The name of the event. |
+| `category` | String | The type of event (e.g., "Raid Hour", "Season"). |
+| `is_local_time` | Boolean | `true` if the event rolls out based on local time, `false` if it's a global time. |
+| `start_time` | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string. |
+| `end_time` | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string. |
+| `article_url` | String | A direct link to the Leek Duck article for the event. |
+| `banner_url` | String | A direct URL to the event's banner image. |
+| `description` | String | A multi-line string containing the event description. |
+| `bonuses` | Array | A list of strings describing the event bonuses. |
+| `wild-spawns`, `raids`, etc. | Array | Additional fields may be present depending on the event, containing lists of Pokémon names. |
