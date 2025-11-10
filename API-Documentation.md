@@ -91,32 +91,34 @@ The `details` object contains categorized information about the event. Fields ma
 | `bonuses`  | Array | A list of strings describing the event bonuses.               |
 | `features` | Array | A list of Pokémon featured or debuting in the event.          |
 | `spawns`   | Array | A list of Pokémon that will appear in the wild.               |
+| `eggs`     | Array | A list of Pokémon that can hatch from eggs during the event.  |
 | `raids`    | Array | A list of Pokémon appearing in raids.                         |
 | `shiny`    | Array | A list of Pokémon with increased shiny rates or shiny debuts. |
-| `research` | Array | A list of Pokémon available through field research tasks.     |
+| `moves`    | Array | A list of Pokémon that can learn event-exclusive moves.       |
 
-**Note:** Additional fields may be present in the `details` object depending on the specific event.
+**Note:** Not all fields will be present in every event. Fields appear only when relevant to the specific event.
 
 ### Example
 
 ```json
 {
-  "Raid Weekend": [
+  "Raid Day": [
     {
-      "title": "Shadow Groudon Raid Weekend",
-      "category": "Raid Weekend",
+      "title": "Mega Rayquaza Raid Day",
+      "category": "Raid Day",
       "is_local_time": true,
-      "start_time": "2025-09-20T06:00:00",
-      "end_time": "2025-09-21T22:00:00",
-      "article_url": "https://leekduck.com/events/shadow-groudon-raid-weekend-2025/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-09-20-shadow-groudon-raid-weekend-2025/groudon-shadow-raid-weekend-2025.jpg?v2",
-      "description": "Shadow Groudon will appear in five-star Shadow Raids from Saturday, September 20, 2025, at 6:00 a.m. to Sunday, September 21, 2025, at 10:00 p.m. local time.",
+      "start_time": "2025-10-18T14:00:00",
+      "end_time": "2025-10-18T17:00:00",
+      "article_url": "https://leekduck.com/events/mega-rayquaza-raid-day-november-2025/",
+      "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2025/2025-10-18-mega-rayquaza-raid-day-november-2025/mega-rayquaza-raid-day.jpg",
+      "description": "Soar to new heights on Mega Rayquaza Raid Day!",
       "details": {
         "bonuses": [
-          "Receive up to five additional free Raid Passes from spinning Photo Discs at Gyms.",
-          "The Remote Raid Pass limit will be increased to 20 from Friday, September 19, 2025, at 5:00 p.m. to Monday, September 22, 2025, at 8:00 p.m. PDT."
-        ],
-        "raids": ["Shadow Groudon"]
+          "2× Stardust from Raid Battles",
+          "50% more XP from Raid Battles",
+          "Increased chance of encountering Shiny Rayquaza from Mega Raids",
+          "Increased chance to get Rare Candy XL from Raid Battles"
+        ]
       }
     }
   ]
@@ -281,17 +283,24 @@ _(Replace YYYY with the desired year, e.g., `archive_2025.json`)_
 
 ### Data Structure
 
-The structure is identical to the main `events.json` file, containing a dictionary of event categories which in turn contain a list of event objects.
+Archive files contain a dictionary of event categories which in turn contain a list of event objects. **Note:** The structure differs from current events - archived events have bonuses, features, spawns, etc. at the **top level** rather than nested under a `details` object.
 
-| Field                        | Type              | Description                                                                                 |
-| ---------------------------- | ----------------- | ------------------------------------------------------------------------------------------- |
-| `title`                      | String            | The name of the event.                                                                      |
-| `category`                   | String            | The type of event (e.g., "Raid Hour", "Season").                                            |
-| `is_local_time`              | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time.           |
-| `start_time`                 | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.                         |
-| `end_time`                   | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.                         |
-| `article_url`                | String            | A direct link to the Leek Duck article for the event.                                       |
-| `banner_url`                 | String            | A direct URL to the event's banner image.                                                   |
-| `description`                | String            | A multi-line string containing the event description.                                       |
-| `bonuses`                    | Array             | A list of strings describing the event bonuses.                                             |
-| `wild-spawns`, `raids`, etc. | Array             | Additional fields may be present depending on the event, containing lists of Pokémon names. |
+| Field           | Type              | Description                                                                       |
+| --------------- | ----------------- | --------------------------------------------------------------------------------- |
+| `title`         | String            | The name of the event.                                                            |
+| `category`      | String            | The type of event (e.g., "Raid Hour", "Season").                                  |
+| `is_local_time` | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time. |
+| `start_time`    | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.               |
+| `end_time`      | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.               |
+| `article_url`   | String            | A direct link to the Leek Duck article for the event.                             |
+| `banner_url`    | String            | A direct URL to the event's banner image.                                         |
+| `description`   | String (optional) | A multi-line string containing the event description.                             |
+| `bonuses`       | Array (optional)  | A list of strings describing the event bonuses.                                   |
+| `features`      | Array (optional)  | A list of Pokémon featured or debuting in the event.                              |
+| `spawns`        | Array (optional)  | A list of Pokémon that will appear in the wild.                                   |
+| `eggs`          | Array (optional)  | A list of Pokémon that can hatch from eggs during the event.                      |
+| `raids`         | Array (optional)  | A list of Pokémon appearing in raids.                                             |
+| `shiny`         | Array (optional)  | A list of Pokémon with increased shiny rates or shiny debuts.                     |
+| `moves`         | Array (optional)  | A list of Pokémon that can learn event-exclusive moves.                           |
+
+**Note:** Not all fields will be present in every archived event. Fields appear only when relevant to the specific event.
