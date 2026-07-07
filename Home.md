@@ -2,7 +2,7 @@
 
 This is the official documentation for the **leak-duck** project, an automated web scraper that provides up-to-date Pokémon GO data from [leekduck.com](https://leekduck.com).
 
-The primary purpose of this project is to make structured, machine-readable data freely available for developers, content creators, and community members. The data is updated automatically every 12 hours via a GitHub Actions workflow.
+The primary purpose of this project is to make structured, machine-readable data freely available for developers, content creators, and community members. The data is updated automatically every hour via a GitHub Actions workflow.
 
 ---
 
