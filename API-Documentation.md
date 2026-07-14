@@ -86,24 +86,24 @@ The top-level object is a dictionary where each key is the event category (e.g.,
 
 The `details` object contains categorized information about the event. Fields may vary depending on the event type:
 
-| Field      | Type              | Description                                                    |
-| ---------- | ----------------- | ---------------------------------------------------------------- |
-| `bonuses`  | Array of Strings  | A list of strings describing the event bonuses.                |
-| `features` | Array of Pokémon Objects | Pokémon featured or debuting in the event.               |
-| `spawns`   | Array of Pokémon Objects | Pokémon that will appear in the wild.                    |
-| `eggs`     | Array of Pokémon Objects | Pokémon that can hatch from eggs during the event.       |
-| `raids`    | Array of Pokémon Objects | Pokémon appearing in raids.                              |
-| `shiny`    | Array of Pokémon Objects | Pokémon with increased shiny rates or shiny debuts.      |
-| `moves`    | Array of Pokémon Objects | Pokémon that can learn event-exclusive moves.            |
+| Field      | Type                     | Description                                          |
+| ---------- | ------------------------ | ----------------------------------------------------- |
+| `bonuses`  | Array of Strings         | A list of strings describing the event bonuses.      |
+| `features` | Array of Pokémon Objects | Pokémon featured or debuting in the event.           |
+| `spawns`   | Array of Pokémon Objects | Pokémon that will appear in the wild.                |
+| `eggs`     | Array of Pokémon Objects | Pokémon that can hatch from eggs during the event.   |
+| `raids`    | Array of Pokémon Objects | Pokémon appearing in raids.                          |
+| `shiny`    | Array of Pokémon Objects | Pokémon with increased shiny rates or shiny debuts.  |
+| `moves`    | Array of Pokémon Objects | Pokémon that can learn event-exclusive moves.        |
 
 **Note:** Not all fields will be present in every event. Fields appear only when relevant to the specific event.
 
 **Schema change (July 2026):** `features`, `spawns`, `eggs`, `raids`, `shiny`, and `moves` used to be arrays of plain Pokémon name strings (e.g. `["Zubat"]`). They are now arrays of Pokémon objects:
 
 | Field             | Type    | Description                                                                |
-| ----------------- | ------- | ----------------------------------------------------------------------------- |
-| `name`            | String  | The name of the Pokémon.                                                    |
-| `asset_url`       | String  | A direct URL to the Pokémon's sprite/icon image, or `null` if unavailable.  |
+| ----------------- | ------- | -------------------------------------------------------------------------- |
+| `name`            | String  | The name of the Pokémon.                                                   |
+| `asset_url`       | String  | A direct URL to the Pokémon's sprite/icon image, or `null` if unavailable. |
 | `shiny_available` | Boolean | `true` if a shiny icon is shown for this entry on the event page.          |
 
 `bonuses` is unaffected and remains an array of plain strings.
