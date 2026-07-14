@@ -21,7 +21,7 @@ The primary purpose of this project is to make structured, machine-readable data
 This project currently scrapes and provides data for:
 
 * Raid Bosses
-* In-Game Events
+* In-Game Events (current and historical archives)
 * Field Research Tasks
 * Team GO Rocket Lineups
 * Egg Pool Hatches

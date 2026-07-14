@@ -59,7 +59,7 @@ The top-level object is a dictionary where each key is the name of a raid tier (
 
 ## 2\. Events
 
-Provides a list of all current and upcoming in-game events, grouped by their category.
+Provides a list of all current and upcoming in-game events, grouped by their category. For events that have already ended, see [Event Archives](#event-archives) below.
 
 **Endpoint:**
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/events.json`
