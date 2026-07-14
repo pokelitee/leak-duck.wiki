@@ -86,17 +86,27 @@ The top-level object is a dictionary where each key is the event category (e.g.,
 
 The `details` object contains categorized information about the event. Fields may vary depending on the event type:
 
-| Field      | Type  | Description                                                   |
-| ---------- | ----- | ------------------------------------------------------------- |
-| `bonuses`  | Array | A list of strings describing the event bonuses.               |
-| `features` | Array | A list of Pokémon featured or debuting in the event.          |
-| `spawns`   | Array | A list of Pokémon that will appear in the wild.               |
-| `eggs`     | Array | A list of Pokémon that can hatch from eggs during the event.  |
-| `raids`    | Array | A list of Pokémon appearing in raids.                         |
-| `shiny`    | Array | A list of Pokémon with increased shiny rates or shiny debuts. |
-| `moves`    | Array | A list of Pokémon that can learn event-exclusive moves.       |
+| Field      | Type              | Description                                                    |
+| ---------- | ----------------- | ---------------------------------------------------------------- |
+| `bonuses`  | Array of Strings  | A list of strings describing the event bonuses.                |
+| `features` | Array of Pokémon Objects | Pokémon featured or debuting in the event.               |
+| `spawns`   | Array of Pokémon Objects | Pokémon that will appear in the wild.                    |
+| `eggs`     | Array of Pokémon Objects | Pokémon that can hatch from eggs during the event.       |
+| `raids`    | Array of Pokémon Objects | Pokémon appearing in raids.                              |
+| `shiny`    | Array of Pokémon Objects | Pokémon with increased shiny rates or shiny debuts.      |
+| `moves`    | Array of Pokémon Objects | Pokémon that can learn event-exclusive moves.            |
 
 **Note:** Not all fields will be present in every event. Fields appear only when relevant to the specific event.
+
+**Schema change (July 2026):** `features`, `spawns`, `eggs`, `raids`, `shiny`, and `moves` used to be arrays of plain Pokémon name strings (e.g. `["Zubat"]`). They are now arrays of Pokémon objects:
+
+| Field             | Type    | Description                                                                |
+| ----------------- | ------- | ----------------------------------------------------------------------------- |
+| `name`            | String  | The name of the Pokémon.                                                    |
+| `asset_url`       | String  | A direct URL to the Pokémon's sprite/icon image, or `null` if unavailable.  |
+| `shiny_available` | Boolean | `true` if a shiny icon is shown for this entry on the event page.          |
+
+`bonuses` is unaffected and remains an array of plain strings.
 
 ### Example
 
@@ -118,6 +128,13 @@ The `details` object contains categorized information about the event. Fields ma
           "50% more XP from Raid Battles",
           "Increased chance of encountering Shiny Rayquaza from Mega Raids",
           "Increased chance to get Rare Candy XL from Raid Battles"
+        ],
+        "raids": [
+          {
+            "name": "Mega Rayquaza",
+            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm384.fMEGA.icon.png",
+            "shiny_available": true
+          }
         ]
       }
     }
@@ -304,3 +321,10 @@ Archive files contain a dictionary of event categories which in turn contain a l
 | `moves`         | Array (optional)  | A list of Pokémon that can learn event-exclusive moves.                           |
 
 **Note:** Not all fields will be present in every archived event. Fields appear only when relevant to the specific event.
+
+**Note on Pokémon field format:** Archives are a point-in-time snapshot and are not retroactively rewritten when the live schema changes. `features`, `spawns`, `eggs`, `raids`, `shiny`, and `moves` follow whatever format was in use for `events.json` at archive time:
+
+- Events archived **before July 2026** have these fields as arrays of plain Pokémon name strings (e.g. `["Zubat"]`).
+- Events archived **from July 2026 onward** have these fields as arrays of Pokémon objects (`{"name", "asset_url", "shiny_available"}`), matching the current `events.json` format described above.
+
+Consumers reading across multiple archive years should handle both shapes.
