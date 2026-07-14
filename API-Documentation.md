@@ -142,6 +142,25 @@ The `details` object contains categorized information about the event. Fields ma
 }
 ```
 
+### Event Archives
+
+Past events are moved out of `events.json` and into yearly archive files once they end, rather than being deleted.
+
+**Endpoint Pattern:**
+`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
+_(Replace YYYY with the desired year, e.g., `archive_2025.json`)_
+
+> **Please note:** The automated archiving of events began on September 19, 2025. Events that ended before this date will not be included in these files.
+
+Archive files contain a dictionary of event categories which in turn contain a list of event objects, in the **same shape as current events** — see [Event Object Fields](#event-object-fields) and [Details Object Fields](#details-object-fields) above. `bonuses`, `features`, `spawns`, etc. are nested under `details`, exactly as in `events.json`.
+
+**Note on Pokémon field format:** Archives are a point-in-time snapshot and are not retroactively rewritten when the live schema changes. `details.features`, `details.spawns`, `details.eggs`, `details.raids`, `details.shiny`, and `details.moves` follow whatever format was in use for `events.json` at archive time:
+
+- Events archived **before July 2026** have these fields as arrays of plain Pokémon name strings (e.g. `["Zubat"]`).
+- Events archived **from July 2026 onward** have these fields as arrays of Pokémon objects (`{"name", "asset_url", "shiny_available"}`), matching the current `events.json` format described above.
+
+Consumers reading across multiple archive years should handle both shapes.
+
 ---
 
 ## 3\. Field Research
@@ -285,26 +304,3 @@ The top-level object is a dictionary where each key is the egg group name (e.g.,
   ]
 }
 ```
-
----
-
-## 6\. Event Archives
-
-Provides a historical record of all past events, organized into yearly files.
-
-**Endpoint Pattern:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
-_(Replace YYYY with the desired year, e.g., `archive_2025.json`)_
-
-> **Please note:** The automated archiving of events began on September 19, 2025. Events that ended before this date will not be included in these files.
-
-### Data Structure
-
-Archive files contain a dictionary of event categories which in turn contain a list of event objects. Archived event objects have the **same shape as current event objects** — see [Event Object Fields](#event-object-fields) and [Details Object Fields](#details-object-fields) above. `bonuses`, `features`, `spawns`, etc. are nested under `details`, exactly as in `events.json`.
-
-**Note on Pokémon field format:** Archives are a point-in-time snapshot and are not retroactively rewritten when the live schema changes. `details.features`, `details.spawns`, `details.eggs`, `details.raids`, `details.shiny`, and `details.moves` follow whatever format was in use for `events.json` at archive time:
-
-- Events archived **before July 2026** have these fields as arrays of plain Pokémon name strings (e.g. `["Zubat"]`).
-- Events archived **from July 2026 onward** have these fields as arrays of Pokémon objects (`{"name", "asset_url", "shiny_available"}`), matching the current `events.json` format described above.
-
-Consumers reading across multiple archive years should handle both shapes.
