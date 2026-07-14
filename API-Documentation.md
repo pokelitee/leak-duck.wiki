@@ -300,29 +300,9 @@ _(Replace YYYY with the desired year, e.g., `archive_2025.json`)_
 
 ### Data Structure
 
-Archive files contain a dictionary of event categories which in turn contain a list of event objects. **Note:** The structure differs from current events - archived events have bonuses, features, spawns, etc. at the **top level** rather than nested under a `details` object.
+Archive files contain a dictionary of event categories which in turn contain a list of event objects. Archived event objects have the **same shape as current event objects** — see [Event Object Fields](#event-object-fields) and [Details Object Fields](#details-object-fields) above. `bonuses`, `features`, `spawns`, etc. are nested under `details`, exactly as in `events.json`.
 
-| Field           | Type              | Description                                                                       |
-| --------------- | ----------------- | --------------------------------------------------------------------------------- |
-| `title`         | String            | The name of the event.                                                            |
-| `category`      | String            | The type of event (e.g., "Raid Hour", "Season").                                  |
-| `is_local_time` | Boolean           | `true` if the event rolls out based on local time, `false` if it's a global time. |
-| `start_time`    | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.               |
-| `end_time`      | Integer or String | If global, a UNIX timestamp. If local, a timezone-naive ISO string.               |
-| `article_url`   | String            | A direct link to the Leek Duck article for the event.                             |
-| `banner_url`    | String            | A direct URL to the event's banner image.                                         |
-| `description`   | String (optional) | A multi-line string containing the event description.                             |
-| `bonuses`       | Array (optional)  | A list of strings describing the event bonuses.                                   |
-| `features`      | Array (optional)  | A list of Pokémon featured or debuting in the event.                              |
-| `spawns`        | Array (optional)  | A list of Pokémon that will appear in the wild.                                   |
-| `eggs`          | Array (optional)  | A list of Pokémon that can hatch from eggs during the event.                      |
-| `raids`         | Array (optional)  | A list of Pokémon appearing in raids.                                             |
-| `shiny`         | Array (optional)  | A list of Pokémon with increased shiny rates or shiny debuts.                     |
-| `moves`         | Array (optional)  | A list of Pokémon that can learn event-exclusive moves.                           |
-
-**Note:** Not all fields will be present in every archived event. Fields appear only when relevant to the specific event.
-
-**Note on Pokémon field format:** Archives are a point-in-time snapshot and are not retroactively rewritten when the live schema changes. `features`, `spawns`, `eggs`, `raids`, `shiny`, and `moves` follow whatever format was in use for `events.json` at archive time:
+**Note on Pokémon field format:** Archives are a point-in-time snapshot and are not retroactively rewritten when the live schema changes. `details.features`, `details.spawns`, `details.eggs`, `details.raids`, `details.shiny`, and `details.moves` follow whatever format was in use for `events.json` at archive time:
 
 - Events archived **before July 2026** have these fields as arrays of plain Pokémon name strings (e.g. `["Zubat"]`).
 - Events archived **from July 2026 onward** have these fields as arrays of Pokémon objects (`{"name", "asset_url", "shiny_available"}`), matching the current `events.json` format described above.
