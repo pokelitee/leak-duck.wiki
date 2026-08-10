@@ -150,16 +150,25 @@ Past events are moved out of `events.json` and into yearly archive files once th
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
 _(Replace YYYY with the desired year, e.g., `archive_2025.json`)_
 
-> **Please note:** The automated archiving of events began on September 19, 2025. Events that ended before this date will not be included in these files.
+> **Please note:** The automated archiving of events began on **September 19, 2025**. Events that ended before this date will not be included in these files.
 
-Archive files contain a dictionary of event categories which in turn contain a list of event objects, in the **same shape as current events** — see [Event Object Fields](#event-object-fields) and [Details Object Fields](#details-object-fields) above. `bonuses`, `features`, `spawns`, etc. are nested under `details`, exactly as in `events.json`.
+Archive files contain a dictionary of event categories which in turn contain a list of event objects — see [Event Object Fields](#event-object-fields) and [Details Object Fields](#details-object-fields) above. `bonuses`, `features`, `spawns`, etc. are nested under `details`, exactly as in `events.json`.
 
-**Note on Pokémon field format:** Archives are a point-in-time snapshot and are not retroactively rewritten when the live schema changes. `details.features`, `details.spawns`, `details.eggs`, `details.raids`, `details.shiny`, and `details.moves` follow whatever format was in use for `events.json` at archive time:
+#### Archive Compatibility Contract
 
-- Events archived **before July 2026** have these fields as arrays of plain Pokémon name strings (e.g. `["Zubat"]`).
-- Events archived **from July 2026 onward** have these fields as arrays of Pokémon objects (`{"name", "asset_url", "shiny_available"}`), matching the current `events.json` format described above.
+Archives were **rebuilt from their original Leek Duck pages on August 10, 2026**. Every archived record now uses the same schema as `events.json`, with one documented exception:
 
-Consumers reading across multiple archive years should handle both shapes.
+| Field                                                                              | In `events.json`          | In archives                                                                                            |
+| ---------------------------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `title`, `category`, `article_url`, `banner_url`, `is_local_time`, times, `details` | Always present            | Always present, same types                                                                             |
+| Pokémon detail arrays                                                              | Arrays of Pokémon objects | Arrays of Pokémon objects                                                                              |
+| `description`                                                                      | Always present, non-empty | **Optional.** Absent for the few events whose Leek Duck page no longer exists; when present it is a string. |
+
+Consumers should still treat `description` as optional when reading archives and fall back to `title` when it is absent. Missing descriptions are left missing rather than filled with placeholder text.
+
+**Note on the legacy Pokémon format:** before the August 2026 rebuild, `details.features`, `details.spawns`, `details.eggs`, `details.raids`, `details.shiny`, and `details.moves` held plain Pokémon name strings (e.g. `["Zubat"]`) for events archived before July 2026. Those records were re-read from their source pages and now use the Pokémon object format described above, so consumers no longer need to handle both shapes.
+
+**On rebuilds:** archives record each event as published when it ended, and identity, category, banner, and timestamps are never altered. A rebuild only recovers fields the scraper of the day did not capture, and only from the event's own Leek Duck page. Events whose page has since been removed keep their original snapshot.
 
 ---
 
