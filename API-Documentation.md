@@ -61,6 +61,8 @@ The top-level object is a dictionary where each key is the name of a raid tier (
 
 Provides a list of all current and upcoming in-game events, grouped by their category. For events that have already ended, see [Event Archives](#event-archives) below.
 
+Events whose times are still "to be announced" on Leek Duck are omitted until their start and end times are published, so every event always has both `start_time` and `end_time`.
+
 **Endpoint:**
 `https://raw.githubusercontent.com/zhenga8533/leak-duck/data/events.json`
 
