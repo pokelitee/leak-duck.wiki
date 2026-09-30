@@ -11,7 +11,7 @@ All data is automatically updated every hour.
 Provides a list of all current raid bosses, grouped by their tier.
 
 **Endpoint:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/raid_bosses.json`
+`https://raw.githubusercontent.com/pogo-calendar/leak-duck/data/raid_bosses.json`
 
 ### Data Structure
 
@@ -64,7 +64,7 @@ Provides a list of all current and upcoming in-game events, grouped by their cat
 Events whose times are still "to be announced" on Leek Duck are omitted until their start and end times are published, so every event always has both `start_time` and `end_time`.
 
 **Endpoint:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/events.json`
+`https://raw.githubusercontent.com/pogo-calendar/leak-duck/data/events.json`
 
 ### Data Structure
 
@@ -149,7 +149,7 @@ The `details` object contains categorized information about the event. Fields ma
 Past events are moved out of `events.json` and into yearly archive files once they end, rather than being deleted.
 
 **Endpoint Pattern:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/archives/archive_YYYY.json`
+`https://raw.githubusercontent.com/pogo-calendar/leak-duck/data/archives/archive_YYYY.json`
 _(Replace YYYY with the desired year, e.g., `archive_2025.json`)_
 
 > **Please note:** The automated archiving of events began on **September 19, 2025**. Events that ended before this date will not be included in these files.
@@ -179,7 +179,7 @@ Consumers should still treat `description` as optional when reading archives and
 Provides a list of all current Field Research tasks and their possible rewards, grouped by category.
 
 **Endpoint:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/research_tasks.json`
+`https://raw.githubusercontent.com/pogo-calendar/leak-duck/data/research_tasks.json`
 
 ### Data Structure
 
@@ -233,7 +233,7 @@ The top-level object is a dictionary where each key is a task category (e.g., `"
 Provides the current Pokémon lineups for all Team GO Rocket members.
 
 **Endpoint:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/rocket_lineups.json`
+`https://raw.githubusercontent.com/pogo-calendar/leak-duck/data/rocket_lineups.json`
 
 ### Data Structure
 
@@ -286,7 +286,7 @@ The top-level object is a dictionary where each key is the name of the Rocket me
 Provides the current list of Pokémon hatching from eggs, grouped by distance.
 
 **Endpoint:**
-`https://raw.githubusercontent.com/zhenga8533/leak-duck/data/egg_pool.json`
+`https://raw.githubusercontent.com/pogo-calendar/leak-duck/data/egg_pool.json`
 
 ### Data Structure
 

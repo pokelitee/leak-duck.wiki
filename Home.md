@@ -10,9 +10,9 @@ The primary purpose of this project is to make structured, machine-readable data
 
 * **[[API Documentation]]** *The main event! This page provides detailed information on the JSON data structure, field descriptions, and direct links to each "API" endpoint.*
 
-* **[View the Project on GitHub](https://github.com/zhenga8533/leak-duck)** *_Want to see the code? Head back to the main repository to see how the scraper works._*
+* **[View the Project on GitHub](https://github.com/pogo-calendar/leak-duck)** *_Want to see the code? Head back to the main repository to see how the scraper works._*
 
-* **[Browse the Raw Data Files](https://github.com/zhenga8533/leak-duck/tree/data)** *_Go directly to the `data` branch to see the latest JSON files._*
+* **[Browse the Raw Data Files](https://github.com/pogo-calendar/leak-duck/tree/data)** *_Go directly to the `data` branch to see the latest JSON files._*
 
 ---
 
