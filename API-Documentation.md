@@ -10,7 +10,7 @@ All data is updated automatically by a workflow scheduled to run every hour (Git
 
 ## 1\. Raid Bosses
 
-Provides a list of all current raid bosses, grouped by their tier.
+Provides a list of all current raid bosses, grouped by their tier. Shadow raid bosses are listed in the same tier as regular bosses and are marked with `is_shadow`.
 
 **Endpoint:**
 `https://pokelitee.github.io/leak-duck/raid_bosses.json`
@@ -31,6 +31,7 @@ The top-level object is a dictionary where each key is the name of a raid tier a
 | `› min`            | Integer        | The minimum possible weather-boosted CP.                     |
 | `› max`            | Integer        | The maximum possible weather-boosted CP.                     |
 | `types`            | Array          | A list of the Pokémon's types (e.g., `["Water", "Dragon"]`). |
+| `is_shadow`        | Boolean        | `true` if this is a Shadow Raid boss.                        |
 | `asset_url`        | String         | A direct URL to the Pokémon's image asset.                   |
 
 ### Example
@@ -51,6 +52,7 @@ The top-level object is a dictionary where each key is the name of a raid tier a
         "max": 2850
       },
       "types": ["Water", "Dragon"],
+      "is_shadow": false,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm484.icon.png"
     }
   ]
@@ -63,7 +65,7 @@ The top-level object is a dictionary where each key is the name of a raid tier a
 
 Provides a list of all current and upcoming in-game events, grouped by their category. For events that have already ended, see [Event Archives](#event-archives) below.
 
-Events whose times are still "to be announced" on Leek Duck are omitted until their start and end times are published, so every event always has both `start_time` and `end_time`.
+Events whose times are still "to be announced" on Leek Duck are omitted until their start and end times are published, so every event always has both `start_time` and `end_time`. An event whose Leek Duck page cannot be read completely is also left out until a later update reads it successfully.
 
 **Endpoint:**
 `https://pokelitee.github.io/leak-duck/events.json`
